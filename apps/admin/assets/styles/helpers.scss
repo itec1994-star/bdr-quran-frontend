@@ -1,0 +1,104 @@
+/* global classes */
+.h-100 { height: 100%; }
+.w-100 { width: 100%; }
+
+.h-50vh { height: 50vh }
+.h-100vh { height: 100vh }
+.w-50vw { width: 50vw }
+.w-100vw { width: 100vw }
+
+.mh-100vh { min-height: 100vh; }
+.mh-100vw { min-height: 100vw; }
+
+.mt-2px {margin-top: 2px !important;}
+
+.transperant { background-color: transparent !important; }
+.overflow-hidden { overflow: hidden !important; }
+.overflow-y-auto { overflow-y: auto !important; }
+
+.position-absolute { position: absolute !important;}
+.position-relative { position: relative !important;}
+.position-sticky { position: sticky !important;}
+.position-fixed { position: fixed !important;}
+
+.z-2 { z-index: 2; }
+
+.right-0 { right: 0 !important }
+.top-0 { top: 0 !important }
+
+.flex-between { display: flex; align-items: center; justify-content: space-between}
+.flex-center { display: flex; align-items: center; justify-content: center}
+
+.text-uppercase { text-transform: uppercase; }
+
+.hidden { visibility: hidden !important }
+.visible { visibility: visible !important }
+
+.object-cover { object-fit: cover; }
+.object-contain { object-fit: contain; }
+
+/* BORDERS */
+.border-dashed { border: 2px dashed var(--v-gray-300-base) !important }
+.border-primary { border-color: var(--v-primary-base) !important;}
+.border-accent { border-color: var(--v-accent-base) !important;}
+.border-secondary { border-color: var(--v-secondary-base) !important;}
+.border-info { border-color: var(--v-info-base) !important;}
+.border-warning { border-color: var(--v-warning-base) !important;}
+.border-error { border-color: var(--v-error-base) !important;}
+.border-platinum { border-color: var(--v-platinum-base) !important;}
+.border-success { border-color: var(--v-success-base) !important;}
+
+/* ADD HOVER COLOR */
+
+.v-application .primary--text\:hover:hover { color: var(--v-primary-base) !important }
+.v-application .success--text\:hover:hover { color: var(--v-success-base) !important }
+.v-application .info--text\:hover:hover { color: var(--v-info-base) !important }
+.v-application .warning--text\:hover:hover { color: var(--v-warning-base) !important }
+.v-application .error--text\:hover:hover { color: var(--v-error-base) !important }
+.v-application .dark--text\:hover:hover { color: var(--v-dark-base) !important }
+
+/* ADD RED DOT AFTER REQUIRED FIELD */
+.required::after {
+  content: "*";
+  position: relative;
+  font-size: inherit;
+  color: var(--v-error-base);
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  font-weight: bold;
+}
+
+$sizes: 1px, 2px, 3px, 4px, 5px, 6px, 7px,
+  8px, 9px, 10px, 15px, 20px, 25px, 30px, 35px, 40px, 45px, 50px, 55px, 60px,
+  65px, 70px, 75px, 80px, 85px, 90px, 95px, 100px, 125px, 150px, 175px, 200px,
+  225px, 250px, 275px, 300px, 325px, 350px, 375px, 400px, 425px, 450px, 475px,
+  500px, 550px, 600px, 650px, 700px, 750px, 800px, 850px, 900px, 950px, 1000px;
+
+/* WIDTH HELPERS : SIMILAR TO METRONIC WIDTH HELPER CLASSES */
+
+// loop over sizes
+@each $size in $sizes {
+
+  // loop over breakpoints
+  @each $breakpoint in map-keys($grid-breakpoints) {
+
+    // add media query with min-width of breakpoint
+    // check mixins file
+    @include media-breakpoint-up($breakpoint) {
+
+    // define infix, ex: -sm, -md, -lg, -xl, or simply empty string
+		$infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+      // define width class => value
+      .w#{$infix}-#{$size} { width: $size !important }
+      .mw#{$infix}-#{$size} { max-width: $size !important }
+      .min-w#{$infix}-#{$size} { min-width: $size !important }
+
+      // define height class => value
+      .h#{$infix}-#{$size} { height: $size !important }
+      .mh#{$infix}-#{$size} { max-height: $size !important }
+      .min-h#{$infix}-#{$size} { min-height: $size !important }
+
+    }
+  }
+}

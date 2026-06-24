@@ -1,0 +1,20 @@
+div::-webkit-scrollbar,
+main::-webkit-scrollbar,
+ol::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+span::-webkit-scrollbar,
+ul::-webkit-scrollbar {
+  width: 14px;
+}
+
+div::-webkit-scrollbar-thumb,
+main::-webkit-scrollbar-thumb,
+ol::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb,
+span::-webkit-scrollbar-thumb,
+ul::-webkit-scrollbar-thumb {
+  background-color: #eff2f5;
+  border: 4px solid rgba(0, 0, 0, 0);
+  border-radius: 9999px;
+  background-clip: padding-box;
+}

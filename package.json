@@ -1,0 +1,22 @@
+{
+	"name": "root",
+	"private": true,
+	"devDependencies": {
+		"lerna": "^6.6.2"
+	},
+	"workspaces": {
+		"packages": [
+			"apps/*",
+			"packages/*"
+		]
+	},
+	"scripts": {
+		"build": "yarn lerna run build",
+		"app:dev": "yarn workspace app dev",
+		"admin:dev": "yarn workspace admin dev",
+		"app:start": "yarn workspace app start",
+		"admin:start": "yarn workspace admin start",
+		"lint": "yarn lerna run lint"
+	},
+	"packageManager": "yarn@1.22.22"
+}

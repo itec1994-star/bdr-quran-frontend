@@ -1,0 +1,29 @@
+// import tailwind components file
+.fullscreen-modal
+  @apply bg-white absolute min-h-screen z-20 left-0 top-24 right-0 rounded-2xl shadow-2xl
+  --tw-shadow: 0 0 50px -12px rgba(0, 0, 0, 0.25)
+
+.gradient-title
+  -webkit-text-fill-color: transparent
+  @apply text-6xl text-center font-extrabold bg-clip-text  bg-gradient-to-r from-[#fe4846] to-[#faca12]
+
+/* ADD RED DOT AFTER REQUIRED FIELD */
+.required::after
+  content: "*"
+  position: relative
+  font-size: inherit
+  color: #F1416C
+  padding-left: 0.25rem
+  padding-right: 0.25rem
+  font-weight: bold
+
+:root
+  --p: 202 100% 48%
+  --pc: 0 100% 100%
+  --pf: 202 100% 48%
+  --s: 204 33% 97%
+  --a: 259 81% 57%
+  --su: 147 56% 56%
+  --wa: 47 100% 50%
+  --er: 345 86% 60%
+  --rounded-btn: 0.3rem

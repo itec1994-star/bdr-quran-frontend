@@ -1,0 +1,11 @@
+/* fade transition */
+.fade-enter-active {
+  transition: opacity 0.5s;
+}
+.fade-leave-active {
+  position: absolute;
+}
+.fade-enter,
+.fast-fade-leave-to {
+  opacity: 0;
+}

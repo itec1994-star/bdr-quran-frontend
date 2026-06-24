@@ -1,0 +1,134 @@
+/*
+
+    by default; vuetify adds its style over this file
+    https://github.com/nuxt-community/vuetify-module/issues/309
+
+    to avoid this add: `!important` to each property
+
+*/
+@mixin no-states() {
+	&:hover::before {
+		opacity: 0 !important;
+	}
+	&:active::before {
+		opacity: 0 !important;
+	}
+}
+@mixin rtl() {
+	.v-application--is-rtl {
+		@content;
+	}
+}
+@mixin ltr() {
+	.v-application--is-ltr {
+		@content;
+	}
+}
+
+/* GLOBAL */
+.v-application .display-1 {
+	font-size: 5rem !important;
+}
+.v-application .display-2 {
+	font-size: 4.5rem !important;
+}
+.v-application .display-3 {
+	font-size: 4rem !important;
+}
+.v-application .display-4 {
+	font-size: 3.5rem !important;
+}
+.v-application .display-5 {
+	font-size: 3rem !important;
+}
+.v-application .display-6 {
+	font-size: 2.5rem !important;
+}
+a {
+	text-decoration: none !important;
+}
+.v-application .body-2 {
+	letter-spacing: 0 !important;
+}
+
+/* OVERRIDE CONTAINER */
+@media (max-width: 991px) {
+	.container {
+		padding: 0 15px !important;
+	}
+}
+
+/* OVERRIDE TEXT-FIELD */
+.theme--light.v-text-field > .v-input__control > .v-input__slot:before {
+	border: none !important;
+}
+.v-text-field.v-input--is-focused > .v-input__control > .v-input__slot:after {
+	transform: scale(0) !important;
+}
+
+/* OVERRIDE CARD */
+.v-sheet.v-card:not(.v-sheet--outlined) {
+	box-shadow: 0 0 20px 0 rgb(76 87 125 / 2%) !important;
+}
+.v-sheet.v-card.elevation-0 {
+	box-shadow: none !important;
+}
+
+/* OVERRIDE VTABS */
+.v-tab {
+	text-transform: none !important;
+	@include no-states;
+}
+
+/* OVERRIDE DATATABLE */
+.theme--light.v-data-table > .v-data-table__wrapper > table > thead > tr > th {
+	color: var(--v-gray-500-base) !important;
+	font-weight: 600;
+}
+.theme--light.v-data-table .v-data-table-header th.sortable:hover,
+.theme--light.v-data-table .v-data-table-header th.sortable.active {
+	color: var(--v-gray-600-base) !important;
+}
+
+.light-header > .theme--light.v-data-table > .v-data-table__wrapper > table > thead > tr > th {
+	color: var(--v-dark-base) !important;
+	background: var(--v-light-base) !important;
+}
+
+.light-header > .theme--light.v-data-table > .v-data-table__wrapper > table > thead > tr > th:first-child {
+	border-start-start-radius: 0.42rem;
+	border-end-start-radius: 0.42rem;
+}
+
+.light-header > .theme--light.v-data-table > .v-data-table__wrapper > table > thead > tr > th:last-child {
+	border-end-end-radius: 0.42rem;
+	border-start-end-radius: 0.42rem;
+}
+
+/* OVERRIDE SELECTION CONTROL (REMOVE DEFAULT SPACE AFTER INPUT )*/
+@include ltr() {
+	.v-input--selection-controls__input {
+		margin: 0 !important;
+	}
+}
+
+/* OVERRIDE BUTTON */
+.v-btn:not(.v-btn--round, .v-btn--block):is(.v-size--default, .v-size--large) {
+	min-width: 90px !important;
+}
+
+/* RTL SUPPORT */
+@include rtl() {
+	.v-tab {
+		margin-left: 20px;
+	}
+
+	.text-start {
+		text-align: right !important;
+	}
+}
+@include ltr() {
+	.v-tab {
+		margin-right: 20px;
+	}
+}

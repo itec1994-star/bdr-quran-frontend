@@ -1,0 +1,58 @@
+deploy-live:
+  only:
+    - main
+  stage: deploy
+  script:
+    - SANITIZED_CI_PROJECT_NAME=tarteeby-app
+    # Pull latest code
+    - docker exec $SANITIZED_CI_PROJECT_NAME git reset --hard HEAD
+    - docker exec $SANITIZED_CI_PROJECT_NAME git pull origin main
+    - docker exec $SANITIZED_CI_PROJECT_NAME yarn
+    # Build new assets (server still running with old build)
+    - docker exec $SANITIZED_CI_PROJECT_NAME yarn build
+    # Kill and restart containers to serve new build (clean process restart)
+    - docker kill $SANITIZED_CI_PROJECT_NAME
+    - docker start $SANITIZED_CI_PROJECT_NAME
+    - docker kill tarteeby-admin
+    - docker start tarteeby-admin
+    # Wait for servers to be ready
+    - sleep 10
+    - echo "✅ Static site deployed successfully"
+    # tarteeby-mz clone
+    - SANITIZED_CI_PROJECT_NAME=tarteeby-mz-app
+    # Pull latest code
+    - docker exec $SANITIZED_CI_PROJECT_NAME git reset --hard HEAD
+    - docker exec $SANITIZED_CI_PROJECT_NAME git pull origin main
+    - docker exec $SANITIZED_CI_PROJECT_NAME yarn
+    # Build new assets (server still running with old build)
+    - docker exec $SANITIZED_CI_PROJECT_NAME yarn build
+    # Kill and restart containers to serve new build (clean process restart)
+    - docker kill $SANITIZED_CI_PROJECT_NAME
+    - docker start $SANITIZED_CI_PROJECT_NAME
+    - docker kill tarteeby-mz-admin
+    - docker start tarteeby-mz-admin
+    # Wait for servers to be ready
+    - sleep 10
+    - echo "✅ Static site deployed successfully"
+
+deploy-staging:
+  only:
+    - staging
+  stage: deploy
+  script:
+    - SANITIZED_CI_PROJECT_NAME=tarteeby-app-staging
+    # Pull latest code
+    - docker exec $SANITIZED_CI_PROJECT_NAME git reset --hard HEAD
+    - docker exec $SANITIZED_CI_PROJECT_NAME git pull origin staging
+    - docker exec $SANITIZED_CI_PROJECT_NAME yarn
+    # Build new assets (server still running with old build)
+    - docker exec $SANITIZED_CI_PROJECT_NAME yarn build
+    # Kill and restart containers to serve new build (clean process restart)
+    - docker kill $SANITIZED_CI_PROJECT_NAME
+    - docker start $SANITIZED_CI_PROJECT_NAME
+    - docker kill tarteeby-admin-staging
+    - docker start tarteeby-admin-staging
+    # Wait for servers to be ready
+    - sleep 10
+    - docker exec nginx nginx -s reload
+    - echo "✅ Static site deployed successfully"

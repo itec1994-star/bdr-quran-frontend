@@ -1,0 +1,42 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "nuxt",
+    "build": "nuxt build",
+    "start": "nuxt start",
+    "generate": "nuxt generate"
+  },
+  "dependencies": {
+    "@nuxtjs/axios": "^5.13.6",
+    "@nuxtjs/pwa": "^3.3.5",
+    "chart.js": "^4.4.0",
+    "chartjs-plugin-datalabels": "^2.2.0",
+    "cookie-universal-nuxt": "^2.2.2",
+    "core-js": "^3.32.2",
+    "daisyui": "^3.7.7",
+    "dayjs": "^1.11.10",
+    "dotenv": "^16.3.1",
+    "leaderboard-filters": "^1.0.0",
+    "leaderboard-validations": "^1.0.0",
+    "lodash": "^4.17.21",
+    "nuxt": "^2.17.1",
+    "nuxt-config": "^1.0.0",
+    "portal-vue": "^2.1.7",
+    "vue": "^2.7.14",
+    "vue-chartjs": "4.1.2",
+    "vue-confetti": "^2.3.0",
+    "vue-select": "^3.20.2",
+    "vue-server-renderer": "^2.7.14",
+    "vue-swipe-actions": "^2.0.0-beta.20",
+    "vue-template-compiler": "^2.7.14",
+    "vue2-datepicker": "^3.11.1",
+    "vuex-map-fields": "^1.4.1",
+    "webpack": "^4.47.0"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^5.3.5",
+    "pusher-js": "^8.3.0",
+    "sass": "^1.68.0"
+  }
+}
